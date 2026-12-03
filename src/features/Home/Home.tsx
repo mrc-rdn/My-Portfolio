@@ -128,7 +128,7 @@ export default function Home() {
 
     return (
         <div className='w-full sm:w-auto md:w-185 lg:w-250 h-screen flex flex-col items-center mx-auto '>
-            <div className=' flex flex-col sm:flex-row items-center sm:icenterstart pt-5 pb-15'>
+            <div className=' flex flex-col sm:flex-row items-center sm:icenterstart pb-10'>
                 <div>
 
                     <div className="flex flex-col sm:flex-row items-center sm:icenterstart pt-30 pb-15">
