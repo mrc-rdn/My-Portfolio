@@ -6,23 +6,23 @@ import type { ProjectHighlightData, socialaccount } from "../../components/types
 
 
 export default function Home() {
-    
+
 
     const [show, setShow] = useState<boolean>(true);
 
     const [showScrollGuide, setShowScrollGuide] = useState(true);
 
-useEffect(() => {
-    const handleScroll = () => {
-        setShowScrollGuide(false);
-    };
+    useEffect(() => {
+        const handleScroll = () => {
+            setShowScrollGuide(false);
+        };
 
-    // { once: true } auto-removes the listener after it fires once —
-    // no need for manual cleanup logic beyond the returned function
-    window.addEventListener("scroll", handleScroll, { once: true });
+        // { once: true } auto-removes the listener after it fires once —
+        // no need for manual cleanup logic beyond the returned function
+        window.addEventListener("scroll", handleScroll, { once: true });
 
-    return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
 
     const socialAccount: socialaccount[] = [{ id: 1, social: 'github ↗\uFE0E', link: 'https://github.com/mrc-rdn' },
@@ -32,7 +32,7 @@ useEffect(() => {
     const projectHightlightData: ProjectHighlightData[] = [
         { title: 'E-Kabuhayan', year: 2025, description: 'web-based application designed to help students, teachers, and administrators manage courses, track progress, and access learning materials efficiently and securely.' },
         { title: 'Nex-TOS', year: 2026, description: 'web-based business operations and service management platform that streamlines equipment management, technician workflows, client services, inventory, billing, and field operations.' },
-        { title: 'Devotion Tracker', year: 2026, description: 'web-based application designed to help users build and maintain a consistent devotional routine. It allows users to record their daily devotions, track their spiritual progress.' }
+        { title: 'SK Logistics FMS', year: 2026, description: 'SK Logistics FMS is an enterprise-grade **Fleet Management System** built as a web application. It is designed to manage the full operations of a trucking/logistics company — vehicles, drivers, trips, payroll, billing, and more.' }
     ]
 
     const stack: string[] = [
@@ -90,20 +90,20 @@ useEffect(() => {
                         entry.target.classList.add("show");
                         entry.target.classList.add("disapper");
                         observer.unobserve(entry.target);
-                        
+
                     }
                 });
             },
             {
                 threshold: 0.6,
-                
+
             }
         );
 
         const blocks = document.querySelectorAll(".block");
         const guide = document.querySelectorAll(".guide");
 
-        
+
 
         blocks.forEach((block) => observer.observe(block));
 
@@ -153,10 +153,10 @@ useEffect(() => {
             </div>
 
 
-            
-    <h1 className={`font-saira animate-bounce transition-all duration-300 guide`}>
-        ↓ Scroll Down ↓
-    </h1>
+
+            <h1 className={`font-saira animate-bounce transition-all duration-300 guide`}>
+                ↓ Scroll Down ↓
+            </h1>
 
 
 

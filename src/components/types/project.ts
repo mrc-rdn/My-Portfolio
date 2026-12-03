@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 
 export interface ProjectData {
   title: string;
+  role: string;
   description: string;
   img: string[];
   technologies: string[];
@@ -15,25 +16,25 @@ export interface ProjectData {
 }
 
 export interface ProjectHighlightData {
-    title: string;
-    description: string;
-    year: number;
+  title: string;
+  description: string;
+  year: number;
 }
 
 export interface socialaccount {
-        id: number;
-        social: string;
-        link: string;
-    }
+  id: number;
+  social: string;
+  link: string;
+}
 
-export interface GameData{
+export interface GameData {
   id: number;
   title: string;
   img: string;
   link: string;
 }
 
-export interface Nav{
+export interface Nav {
   label: string;
   icon: LucideIcon;
 }

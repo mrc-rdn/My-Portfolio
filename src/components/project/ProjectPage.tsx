@@ -5,6 +5,7 @@ import type { ProjectData } from "../types/project";
 export const projects: ProjectData[] = [
     {
         title: 'PLRMO LMS (E-Kabuhayan)',
+        role: 'Full Stack Developer',
         description: 'The PLRMO Learning Management System (LMS) is a web-based application designed to help students, teachers, and administrators manage courses, track progress, and access learning materials efficiently and securely.',
         img: ['/images/ekabuhayan/1.png', '/images/ekabuhayan/2.png', '/images/ekabuhayan/3.png', '/images/ekabuhayan/4.png', '/images/ekabuhayan/5.png'],
         technologies: ['PostgreSQL', 'Express.js', 'React.js', 'Node.js', 'Websocket', 'Gemini API'],
@@ -24,6 +25,7 @@ export const projects: ProjectData[] = [
         github: 'https://github.com/mrc-rdn/CAPSTONE'
     }, {
         title: 'National Unida Youth Offical Website',
+        role: 'Frontend developer',
         description: 'Built a cloud-based system where the backend runs on Amazon EC2, application data is securely stored in Amazon RDS, and images and files are managed using Amazon S3 for scalable storage.',
         img: ['/images/nuy/1.png', '/images/nuy/2.png', '/images/nuy/3.png', '/images/nuy/4.png', '/images/nuy/5.png', '/images/nuy/6.png'],
         technologies: ['React', 'Tailwind', 'EC2', 'React', 'Express', 'Postgres', 'Node'],
@@ -44,7 +46,30 @@ export const projects: ProjectData[] = [
         github: 'https://github.com/mrc-rdn/NATIONAL-UNIDA-YOUTH-MOCK-DESIGN'
     },
     {
+        title: 'SK Logistics FMS',
+        role: 'Full Stack Developer Intern (Nexvision Innovations Inc.)',
+        description: 'SK Logistics FMS is an enterprise-grade **Fleet Management System** built as a web application. It is designed to manage the full operations of a trucking/logistics company — vehicles, drivers, trips, payroll, billing, and more.',
+        img: ['/images/logistics/1.png', '/images/logistics/2.png', '/images/logistics/3.png', '/images/logistics/4.png', '/images/logistics/5.png',],
+        technologies: ['Next.js 14', 'TypeScript', 'Tailwind + shadcn/ui', 'Zustand', 'Recharts + leaflet', 'Playwright',],
+        features: [
+            'Fleet & Driver Operations – Centralized vehicle, driver, and maintenance management.',
+            'Trip & Dispatch Management – Streamlined trip creation, driver assignments, and delivery monitoring.',
+            'GPS & Delivery Tracking – Interactive vehicle mapping with digital proof of delivery.',
+            'Financial Management – Fuel expenses, billing, invoices, and financial reporting.',
+            'Client Portal & RBAC – Role-based access across 10+ user types with dedicated client functionality.',
+            'Analytics & Reporting – Operational dashboards with Excel and PDF exports.',
+            'Automated Testing – End-to-end workflow validation using Playwright.',
+        ],
+        link: '',
+        is_status: true,
+        duration: '2 months',
+        challenges: 'First time developing a logistics system, with unfamiliar fleet operations and complex business workflows.',
+        solutions: 'Studied the operational processes, collaborated on requirements, and translated them into organized, role-based system features.',
+        github: ''
+    },
+    {
         title: 'Devotion Tracker',
+        role: 'Full Stack Developer',
         description: 'A web-based application designed to help users build and maintain a consistent devotional routine. It allows users to record their daily devotions, write journals, and track their spiritual progress.',
         img: ['/images/devotion/1.png', '/images/devotion/2.png', '/images/devotion/3.png', '/images/devotion/4.png'],
         technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Supabase'],
@@ -62,6 +87,7 @@ export const projects: ProjectData[] = [
     },
     {
         title: 'Keeper (AWS Deployment)',
+        role: 'Full Stack Developer',
         description: 'Built a cloud-based system where the backend runs on Amazon EC2, application data is securely stored in Amazon RDS, and images and files are managed using Amazon S3 for scalable storage.',
         img: ['/images/keeper/1.png', '/images/keeper/2.png', '/images/keeper/3.png', '/images/keeper/4.png', '/images/keeper/5.png', '/images/keeper/6.png'],
         technologies: ['AWS', 'RDS', 'EC2', 'React', 'Express', 'Postgres', 'Node'],
@@ -83,8 +109,9 @@ export const projects: ProjectData[] = [
     },
     {
         title: 'Nex-TOS',
+        role: 'Full Stack Developer',
         description: 'A web-based business operations and service management platform that streamlines equipment management, technician workflows, client services, inventory, billing, and field operations.',
-        img: ['/images/nex-tos/1.png', '/images/nex-tos/2.png', '/images/nex-tos/3.png', '/images/nex-tos/4.png'],
+        img: ['/images/nex-tos/1.png', '/images/nex-tos/2.png', '/images/nex-tos/3.png', '/images/nex-tos/4.png', '/images/nex-tos/5.png'],
         technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Supabase'],
         features: [
             'Technician Management: Allocate, track, and manage service tasks and schedules dynamically.',
@@ -99,8 +126,8 @@ export const projects: ProjectData[] = [
         solutions: 'Utilized Supabase\'s Realtime subscription channel with optimistic UI updates in React. If the connection fails, data edits are saved locally and pushed to PostgreSQL once online.',
         github: 'https://github.com/mrc-rdn/nex-tos'
     },
-   
-     
+
+
 ]
 
 export default function ProjectPage() {
