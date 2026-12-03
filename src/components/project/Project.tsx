@@ -5,6 +5,8 @@ import type { ProjectData } from "../types/project";
 interface ProjectProps {
   project: ProjectData;
   index: number;
+  isDuplicate?: boolean;
+  className?: string;
 }
 
 export function ProjectImage({ src, title }: { src: string; title: string }) {
@@ -24,24 +26,34 @@ export function ProjectImage({ src, title }: { src: string; title: string }) {
     <img
       src={src}
       alt={title}
+      draggable={false}
       className="rounded-2xl w-full h-40 sm:h-48 md:h-56 object-cover border border-neutral-700/50 shadow-md"
       onError={() => setHasError(true)}
     />
   );
 }
 
-export default function Project({ project, index }: ProjectProps) {
+export default function Project({
+  project,
+  index,
+  isDuplicate = false,
+  className = 'w-12/12 mb-10',
+}: ProjectProps) {
   const navigate = useNavigate();
 
   return (
-    <div className='w-12/12 mb-10 grayscale hover:grayscale-0 transition duration-300'>
+    <div
+      className={`${className} grayscale hover:grayscale-0 transition duration-300`}
+      aria-hidden={isDuplicate || undefined}
+    >
       <div
-        className='flex flex-col cursor-pointer'
+        className='flex flex-col h-full cursor-pointer'
         onClick={() => navigate(`/projects/${index}`)}
       >
-        <div className='p-6 w-full h-full  rounded-sm transition-transform duration-300 hover:scale-102 hover:border-white bg-neutral-800/40 backdrop-blur-md flex flex-col justify-between min-h-[420px]'>
+        <div className='p-6 w-full h-full rounded-sm transition-transform duration-300 hover:scale-102 hover:border-white bg-neutral-800/40 backdrop-blur-md flex flex-col justify-between min-h-[420px]'>
           <div>
-            <h1 className='font-bitcount text-gray-200 text-lg md:text-xl font-semibold mb-3'>{project.title}</h1>
+            <h1 className='font-geist-pixel text-gray-200 text-lg md:text-xl font-semibold mb-3'>{project.title}</h1>
+
             <div className='w-full mb-4'>
               <ProjectImage src={project.img[0]} title={project.title} />
             </div>
@@ -56,10 +68,14 @@ export default function Project({ project, index }: ProjectProps) {
               )}
             </div> */}
             <div>
-              <p className='text-gray-400 text-sm md:text-base font-saira line-clamp-3'>{project.description}</p>
+              <p className='text-gray-400 text-xs md:text-base font-saira line-clamp-3'>{project.description}</p>
             </div>
           </div>
-          <button className='text-white mt-4 font-saira flex items-center gap-1 hover:text-white transition duration-300 text-sm md:text-base cursor-pointer'>
+          <button
+            type='button'
+            tabIndex={isDuplicate ? -1 : undefined}
+            className='text-white mt-4 font-saira flex items-center gap-1 hover:text-white transition duration-300 text-sm md:text-base cursor-pointer'
+          >
             Click to View Details <span className='text-white'>→</span>
           </button>
         </div>

@@ -1,37 +1,37 @@
 
 import { Outlet, NavLink, Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from "react";
-import {MessageSquareText, FolderKanban, UserStar, Layers, BadgeCheck,  Gamepad2   } from "lucide-react"
-import type {Nav}  from '../../components/types/project';
+import { MessageSquareText, FolderKanban, UserStar, Layers, BadgeCheck, Gamepad2 } from "lucide-react"
+import type { Nav } from '../../components/types/project';
 
 export default function PublicLayout() {
     const nav: Nav[] = [
         {
-        label: 'Project',
-        icon: FolderKanban,
+            label: 'Project',
+            icon: FolderKanban,
         },
         {
-        label: 'Experience',
-        icon: FolderKanban,
+            label: 'Experience',
+            icon: FolderKanban,
         },
         {
-        label: 'Stack',
-        icon: Layers,
+            label: 'Stack',
+            icon: Layers,
         },
         {
-        label: 'Certifications',
-        icon: BadgeCheck,
+            label: 'Certifications',
+            icon: BadgeCheck,
         },
         {
-        label: 'Games',
-        icon: Gamepad2,
+            label: 'Games',
+            icon: Gamepad2,
         },
 
     ]
     const [isOpen, setIsOpen] = useState<boolean>(false);
 
     const location = useLocation();
-//['Project', 'Experience', 'Stack', 'Certifications', 'Games']
+    //['Project', 'Experience', 'Stack', 'Certifications', 'Games']
     useEffect(() => {
 
         const element = document.querySelector('.animate');
@@ -52,7 +52,7 @@ export default function PublicLayout() {
                 return '/stack';
             case 'certifications':
                 return '/certifications';
-            
+
             case 'games':
                 return '/games';
             default:
@@ -66,9 +66,9 @@ export default function PublicLayout() {
             {/* Desktop Sidebar */}
             <div className='h-screen w-50 bg-neutral-900 border-r border-gray-500 hidden lg:flex flex-col shrink-0 px-6 py-5'>
                 <div className=' '>
-                    
-                    <Link to='/' className='text-white text-2xl font-bitcount'>{'</>Mrc'}</Link>
-                    
+
+                    <Link to='/' className='text-white text-2xl font-geist-pixel'>{'</>Mrc'}</Link>
+
                     {
                         nav.map((items, index) => {
                             const Icon = items.icon;
@@ -85,16 +85,16 @@ export default function PublicLayout() {
                                         <Icon size={15} />
                                         <p className='ml-2 '>{items.label}</p>
                                     </div>
-                                    
+
                                 </NavLink>
                             )
                         })
                     }
                 </div>
-                
+
                 <div className='h-15 flex items-center border-t border-gray-500'>
                     <div className='flex flex-row items-center '>
-                       <MessageSquareText size={15} /> <h1 className=' font-saira flex text-[13px] ml-2 transition duration-300 hover:text-white' > community chat</h1>
+                        <MessageSquareText size={15} /> <h1 className=' font-saira flex text-[13px] ml-2 transition duration-300 hover:text-white' > community chat</h1>
                     </div>
                 </div>
                 <div className='h-15 flex items-center border-t border-gray-500'>
@@ -135,7 +135,7 @@ export default function PublicLayout() {
                                         <Icon size={15} />
                                         <p className='ml-2 '>{items.label}</p>
                                     </div>
-                                    
+
                                 </NavLink>
                             )
                         })
@@ -143,7 +143,7 @@ export default function PublicLayout() {
                 </div>
                 <div className='h-15 flex items-center border-t border-gray-500 px-6 py-5 mx-6'>
                     <div className='flex flex-row items-center '>
-                       <MessageSquareText size={15} /> <h1 className=' font-saira flex text-[13px] ml-2 transition duration-300 hover:text-white' > community chat</h1>
+                        <MessageSquareText size={15} /> <h1 className=' font-saira flex text-[13px] ml-2 transition duration-300 hover:text-white' > community chat</h1>
                     </div>
                 </div>
                 <div className='h-15 flex items-center border-t border-gray-500 py-3 px-5 shrink-0 mx-6'>

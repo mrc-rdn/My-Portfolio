@@ -33,7 +33,7 @@ export default function Certifications() {
   const [selectedCert, setSelectedCert] = useState<CertificateItem | null>(null);
 
   return (
-    <div className='w-full sm:w-auto md:w-185 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
+    <div className='w-full sm:w-auto md:w-185 lg:w-250 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
       {/* Dynamic SEO tags */}
       <title>Certifications & Credentials - Portfolio</title>
       <meta name="description" content="Professional certifications, programming achievements, and verified credentials in software engineering." />
@@ -41,7 +41,7 @@ export default function Certifications() {
       <div className="flex w-full py-10 flex-col">
         {/* Header */}
         <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-          <h1 className="font-bitcount text-3xl text-gray-100">Certifications</h1>
+          <h1 className="font-geist-pixel text-3xl text-gray-100">Certifications</h1>
           <Link to="/" className="text-gray-400 hover:text-white transition duration-300 text-sm font-semibold">
             ← BACK HOME
           </Link>
@@ -54,7 +54,7 @@ export default function Certifications() {
             return (
               <div
                 key={index}
-                className="group border border-neutral-700/50 rounded-3xl bg-neutral-800/30 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-white/50 hover:scale-102 cursor-pointer shadow-md"
+                className="group border border-neutral-700/50 rounded bg-neutral-800/30 overflow-hidden flex flex-col justify-between transition-all duration-300 hover:border-white/50 hover:scale-102 cursor-pointer shadow-md"
                 onClick={() => setSelectedCert(cert)}
               >
                 <div>

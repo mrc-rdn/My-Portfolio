@@ -56,7 +56,7 @@ export default function Stack() {
       category: 'CMS & No Code',
       items: [
         'n8n',
-        
+
       ]
     },
     {
@@ -69,7 +69,7 @@ export default function Stack() {
   ];
 
   return (
-    <div className='w-full sm:w-auto md:w-185 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
+    <div className='w-full sm:w-auto md:w-185 lg:w-250 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
       {/* Dynamic SEO tags */}
       <title>Tech Stack - Portfolio</title>
       <meta name="description" content="Technical expertise overview including Frontend, Backend, Databases, Cloud & DevOps, and developer tools." />
@@ -78,7 +78,7 @@ export default function Stack() {
         {/* Header */}
         <div className="flex justify-between w-full items-start pb-8 border-b border-neutral-800/80">
           <div className="flex flex-col gap-2">
-            <h1 className="font-bitcount text-4xl font-bold tracking-tight text-white">Tech stack</h1>
+            <h1 className="font-geist-pixel text-4xl font-bold tracking-tight text-white">Tech stack</h1>
             <p className="text-gray-400 text-sm sm:text-base max-w-xl leading-relaxed mt-2">
               The Games, frameworks, and platforms I reach for — across the front end, back end, infrastructure, and AI.
             </p>
@@ -95,11 +95,11 @@ export default function Stack() {
               <h2 className="text-xs font-semibold text-neutral-500 tracking-wider mb-4 uppercase font-saira">
                 {cat.category}
               </h2>
-              
+
               <div className="flex flex-wrap gap-2.5">
                 {cat.items.map((tech, techIdx) => (
-                  <div 
-                    key={techIdx} 
+                  <div
+                    key={techIdx}
                     className="font-mono text-sm px-4 py-2 rounded-xl border border-neutral-800/80 bg-neutral-900/40 text-gray-200 hover:border-neutral-500/50 transition duration-200 cursor-default select-none"
                   >
                     {tech}

@@ -46,7 +46,7 @@ export default function Experience() {
   ];
 
   return (
-    <div className='w-full sm:w-auto md:w-185 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
+    <div className='w-full sm:w-auto md:w-185 lg:w-250 min-h-screen flex flex-col items-center mx-auto px-10 pt-20 pb-20 relative z-10 animate-fade-in font-saira'>
       {/* Dynamic SEO tags */}
       <title>Work Experience - Portfolio</title>
       <meta name="description" content="Detailed history of professional software development internship, projects, responsibilities, and technical achievements." />
@@ -54,7 +54,7 @@ export default function Experience() {
       <div className="flex w-full py-10 flex-col">
         {/* Header */}
         <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-          <h1 className="font-bitcount text-3xl text-gray-100">Experience History</h1>
+          <h1 className="font-geist-pixel text-3xl text-gray-100">Experience History</h1>
           <Link to="/" className="text-gray-400 hover:text-white transition duration-300 text-sm font-semibold">
             ← BACK HOME
           </Link>
@@ -70,24 +70,24 @@ export default function Experience() {
               {/* Title Header */}
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-4">
                 <div>
-                  <h2 className="text-xl font-bold text-gray-100 group-hover:text-white transition duration-300">
+                  <h2 className="font-geist-pixel text-xl font-bold text-gray-100 group-hover:text-white transition duration-300">
                     {exp.role}
                   </h2>
-                  <p className="text-sm text-gray-400 font-medium">
+                  <p className="font-saira text-sm text-gray-400 font-medium">
                     {exp.company}
                   </p>
                 </div>
-                <span className="text-xs sm:text-sm text-gray-400 font-semibold bg-neutral-800/80 border border-neutral-700/50 px-2.5 py-0.5 rounded-full w-fit">
+                <span className="font-saira text-xs sm:text-sm text-gray-400 font-semibold bg-neutral-800/80 border border-neutral-700/50 px-2.5 py-0.5 rounded-full w-fit">
                   {exp.timeline}
                 </span>
               </div>
 
               {/* Responsibilities Block */}
               <div className="mb-4">
-                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Key Responsibilities</h3>
+                <h3 className="font-saira text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Key Responsibilities</h3>
                 <ul className="list-none flex flex-col gap-2">
                   {exp.responsibilities.map((resp, idx) => (
-                    <li key={idx} className="text-gray-400 text-sm leading-relaxed flex items-start gap-2">
+                    <li key={idx} className="font-saira text-gray-400 text-sm leading-relaxed flex items-start gap-2">
                       <span className="text-white mt-0.5">•</span>
                       <span>{resp}</span>
                     </li>
@@ -97,12 +97,12 @@ export default function Experience() {
 
               {/* Achievements Block */}
               <div className="mb-4">
-                <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Major Achievements</h3>
+                <h3 className="font-saira text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Major Achievements</h3>
                 <ul className="list-none flex flex-col gap-2">
                   {exp.achievements.map((ach, idx) => (
-                    <li key={idx} className="text-gray-400 text-sm leading-relaxed flex items-start gap-2 bg-neutral-800/20 border border-neutral-700/50 p-3 rounded-xl">
+                    <li key={idx} className="font-saira text-gray-400 text-sm leading-relaxed flex items-start gap-2 bg-neutral-800/20 border border-neutral-700/50 p-3 rounded-xl">
                       <span className="text-white mt-0.5">✔</span>
-                      <span className="text-gray-300">{ach}</span>
+                      <span className="font-saira text-gray-300">{ach}</span>
                     </li>
                   ))}
                 </ul>

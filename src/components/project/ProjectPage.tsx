@@ -1,5 +1,5 @@
-import React from 'react'
-import Project from './Project.js'
+import ProjectCard from './ProjectCard.tsx'
+import InfiniteCarousel from './InfiniteCarousel.tsx'
 import type { ProjectData } from "../types/project";
 
 export const projects: ProjectData[] = [
@@ -132,11 +132,17 @@ export const projects: ProjectData[] = [
 
 export default function ProjectPage() {
     return (
-        <div className='flex flex-col w-full'>
-            {projects.map((project, i) => {
-                return <Project key={i} project={project} index={i} />
-            }
+        <div className='w-full'>
+            {projects.map((project, index) =>
+                <ProjectCard
+                    key={index}
+                    project={project}
+                    index={index}
+                />
             )}
+
+
+
         </div>
     )
 }

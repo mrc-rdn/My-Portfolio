@@ -3,6 +3,9 @@ import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import ProjectPage from '../../components/project/ProjectPage.tsx'
 import type { ProjectHighlightData, socialaccount } from "../../components/types/project.ts";
+import Project from '../../components/project/Project.tsx'
+import InfiniteCarousel from '../../components/project/InfiniteCarousel.tsx'
+import { projects } from '../../components/project/ProjectPage.tsx'
 
 
 export default function Home() {
@@ -24,6 +27,19 @@ export default function Home() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+
+    const partners = [
+        { logo: "✿", name: "Cognition", subtitle: "AMBASSADOR" },
+        { logo: "AMD", name: "AMD AI", subtitle: "AMBASSADOR" },
+        { logo: "▶▶▶", name: "StellarPH", subtitle: "PH100 · 2025" },
+    ];
+
+    const stats = [
+        { isResume: false, number: "10+", label: "CLIENTS" },
+        { isResume: false, number: "3+ yrs", label: "SHIPPING" },
+
+        { isResume: true, number: "Download Resume", label: "RESUME" },
+    ];
 
     const socialAccount: socialaccount[] = [{ id: 1, social: 'github ↗\uFE0E', link: 'https://github.com/mrc-rdn' },
     { id: 2, social: 'linkedin ↗\uFE0E', link: 'https://www.linkedin.com/in/john-marco-ardina-71b166371/' },
@@ -111,46 +127,106 @@ export default function Home() {
     }, []);
 
     return (
-        <div className=' w-full sm:w-auto md:w-185 h-screen flex flex-col items-center mx-auto px-10 '>
-            <div className=' flex flex-col sm:flex-row items-center sm:items-start pt-30 pb-15'>
+        <div className='w-full sm:w-auto md:w-185 lg:w-250 h-screen flex flex-col items-center mx-auto '>
+            <div className=' flex flex-col sm:flex-row items-center sm:icenterstart pt-5 pb-15'>
+                <div>
 
-                <img src="/images/Mrc.png" alt="" className='sm:h-70 sm:w-70 w-70 ' />
-                <div className='text-gray-400 w-full mt-10 sm:mt-0'>
-                    <h1 className='text-gray-100 font-bitcount sm:text-3xl text-2xl sm:ml-10 title'>John Marco Ardina</h1>
-                    <p className=" font-display font-saira text-lg  text-[15px] sm:ml-10 py-3 paragraph">
-                        I am a Full Stack Developer dedicated to helping teams build reliable and
-                        effective solutions with passion and excellence.
-                    </p>
-                    <p className="font-display font-saira text-lg  text-[15px] sm:ml-10 py-3 paragraph">
-                        Transforming creative ideas, code, and concepts into engaging digital experiences
-                        that inspire, solve problems, and create lasting impact.
-                    </p>
-                    <div className="sm:px-10 py-3 w-full flex  flex-wrap ">
-                        {
-                            socialAccount.map((items, index) => {
-                                return (
-                                    <a
-                                        key={items.id}
-                                        className={`text-[13px] m-2 element${items.id}`}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        href={items.link}>
-                                        {items.social}
+                    <div className="flex flex-col sm:flex-row items-center sm:icenterstart pt-30 pb-15">
+                        <img src="/images/Mrc.png" alt="" className='sm:h-70 sm:w-70 w-70 ' />
+                        <div className='text-gray-400 w-full mt-10 sm:mt-0'>
+                            <h1 className='text-gray-100 font-geist-pixel sm:text-3xl text-2xl sm:ml-10 title'>John Marco Ardina</h1>
+                            <p className=" font-display font-saira text-lg  text-[15px] sm:ml-10 py-3 paragraph">
+                                I am a Full Stack Developer dedicated to helping teams build reliable and
+                                effective solutions with passion and excellence.
+                            </p>
+                            <p className="font-display font-saira text-lg  text-[15px] sm:ml-10 py-3 paragraph">
+                                Transforming creative ideas, code, and concepts into engaging digital experiences
+                                that inspire, solve problems, and create lasting impact.
+                            </p>
+                            <div className="sm:px-10 py-3 w-full flex  flex-wrap ">
+                                {
+                                    socialAccount.map((items, index) => {
+                                        return (
+                                            <a
+                                                key={items.id}
+                                                className={`text-[13px] m-2 element${items.id}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                href={items.link}>
+                                                {items.social}
 
-                                    </a>
-                                )
-                            })
-                        }
-                        <button className="text-[13px] m-2 element4"
-                            onClick={() => { setIsOpen(!isOpen) }}
-                        >
-                            Email
-                        </button>
+                                            </a>
+                                        )
+                                    })
+                                }
+                                <button className="text-[13px] m-2 element4"
+                                    onClick={() => { setIsOpen(!isOpen) }}
+                                >
+                                    Email
+                                </button>
+                            </div>
+                        </div>
                     </div>
+
+
+                    <section className="relative mx-auto overflow-hidden text-white">
+                        <div className="relative z-10 border-t border-white/15">
+
+
+
+                            {/* Statistics */}
+                            <div className="grid grid-cols-1 border-t border-white/15 sm:grid-cols-3">
+                                {stats.map((stat, index) => {
+                                    const content = (
+                                        <>
+                                            <h2 className="font-geist-pixel text-2xl tracking-tight">
+                                                {stat.number}
+                                                <span className="ml-2 text-xs text-white/30">↗</span>
+                                            </h2>
+
+                                            <p className="mt-2 font-geist-pixel text-xs tracking-wide text-white/50">
+                                                {stat.label}
+                                            </p>
+                                        </>
+                                    );
+
+                                    const styles = `min-h-[112px] px-6 py-7 ${index !== 0 ? "sm:border-l border-white/15" : ""
+                                        }`;
+
+                                    return stat.isResume ? (
+                                        <a
+                                            key={stat.label}
+                                            href="/resume.pdf"
+                                            download="John-Marco-Ardina-Resume.pdf"
+                                            className={`${styles} block group hover:bg-white/5 transition-colors`}
+                                        >
+
+                                            {content}
+                                        </a>
+                                    ) : (
+                                        <div key={stat.label} className={styles}>
+
+                                            {content}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* Dotted background */}
+                        {/* <div
+                            className="pointer-events-none absolute bottom-0 left-0 h-12 w-full opacity-30"
+                            style={{
+                                backgroundImage: "radial-gradient(#777 1px, transparent 1px)",
+                                backgroundSize: "12px 12px",
+                                maskImage: "linear-gradient(to bottom, transparent, black)",
+                                WebkitMaskImage: "linear-gradient(to bottom, transparent, black)",
+                            }}
+                        /> */}
+                    </section>
                 </div>
 
-
-            </div>
+            </div >
 
 
 
@@ -160,29 +236,34 @@ export default function Home() {
 
 
 
-            <div className="flex w-full py-15 flex-col block">
-                <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-                    <h1 className="font-bitcount text-xl text-gray-100">01 — Projects</h1>
+            <div className="flex w-full mt-10 flex-col block">
+                <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70 mb-10">
+                    <h1 className="font-geist-pixel text-xl text-gray-100">01 — Projects</h1>
                     <Link to="/projects" className="font-saira text-gray-100 hover:text-white transition duration-300">ALL PROJECTS →</Link>
 
 
 
                 </div>
 
-                {
-                    projectHightlightData.map((items, index) => {
-                        return (
-                            <Link to={`/projects/${index}`} key={index} className="block h-auto border-b border-gray-600/70 py-5 group cursor-pointer">
-                                <div className="w-full flex justify-between">
-                                    <h1 className="font-saira font-bold text-lg text-gray-100 group-hover:text-white transition duration-300">{items.title} <span className="opacity-0 group-hover:opacity-100 transition-opacity text-white text-sm ml-1">{"view details ↗\uFE0E"}</span></h1>
-                                    <p className="font-saira text-sm text-gray-400">{items.year}</p>
-                                </div>
+                <InfiniteCarousel
+                    items={projects}
+                    ariaLabel='Featured projects carousel'
+                    autoplayIntervalMs={4500}
+                    transitionDurationMs={520}
+                    renderItem={(project, index, { isDuplicate }) => (
+                        <Project
+                            project={project}
+                            index={index}
+                            isDuplicate={isDuplicate}
+                            className='w-full h-full'
+                        />
+                    )}
+                />
 
-                                <p className="font-saira text-sm text-gray-400 pt-2">{items.description}</p>
-                            </Link>
-                        )
-                    })
-                }
+
+
+
+
 
 
 
@@ -190,7 +271,7 @@ export default function Home() {
 
             <div className="flex w-full py-15 flex-col block">
                 <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-                    <h1 className="font-bitcount text-xl text-gray-100">02 — Experince</h1>
+                    <h1 className="font-geist-pixel text-xl text-gray-100">02 — Experince</h1>
                     <Link to="/experience" className="font-saira text-gray-100 hover:text-white transition duration-300">FULL HISTORY →</Link>
 
 
@@ -206,12 +287,20 @@ export default function Home() {
                     </div>
 
                 </div>
+                <div className="  border-b border-gray-600/70 py-5">
+                    <div className="w-full flex justify-between">
+                        <p className="font-saira text- text-gray-400">2025</p>
+                        <h1 className="font-saira font-bold  text-gray-100 w-90">Software Development</h1>
+                        <p className="font-saira text- text-gray-400">NexVision Inc.</p>
+                    </div>
+
+                </div>
 
             </div>
 
             <div className="flex w-full py-15 flex-col block">
                 <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-                    <h1 className="font-bitcount text-xl text-gray-100">03 — Stack</h1>
+                    <h1 className="font-geist-pixel text-xl text-gray-100">03 — Stack</h1>
                     <Link to="/stack" className="font-saira text-gray-100 hover:text-white transition duration-300">VIEW ALL →</Link>
 
 
@@ -237,7 +326,7 @@ export default function Home() {
 
             <div className="flex w-full py-15 flex-col block">
                 <div className="flex justify-between w-full items-center h-10 pb-10 border-b border-gray-600/70">
-                    <h1 className="font-bitcount text-xl text-gray-100">04 — Certifications</h1>
+                    <h1 className="font-geist-pixel text-xl text-gray-100">04 — Certifications</h1>
                     <Link to="/certifications" className="font-saira text-gray-100 hover:text-white transition duration-300">VIEW ALL →</Link>
                 </div>
                 <div className="py-5 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full">
@@ -280,9 +369,9 @@ export default function Home() {
                         ⨉
                     </button>
 
-                    <p className="text-sm font-bitcount">Get in touch</p>
+                    <p className="text-sm font-geist-pixel">Get in touch</p>
 
-                    <p className="text-lg font-saira text-lg my-2">say hello</p>
+                    <p className="text-lg font-geist-pixel text-lg my-2">say hello</p>
                     <p className="font-saira text-sm my-4">For work, collabs, or just to say hi — drop me a line.</p>
                     <div className="flex items-center justify-between bg-zinc-900 border border-zinc-700 rounded-xl p-1 px-2 max-w-md">
                         <span className="text-white text-sm">{email}</span>
@@ -298,6 +387,6 @@ export default function Home() {
             </div>
 
 
-        </div>
+        </div >
     )
 }
